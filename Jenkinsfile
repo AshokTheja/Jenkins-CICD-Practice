@@ -10,6 +10,16 @@ pipeline {
                 echo 'Starting source code checkout'
             }
         }
+stage('Build Information') {
+    steps {
+        echo "Job Name: ${env.JOB_NAME}"
+        echo "Build Number: ${env.BUILD_NUMBER}"
+        echo "Workspace: ${env.WORKSPACE}"
+
+        bat 'echo Build number from Windows: %BUILD_NUMBER%'
+        bat 'echo Job name from Windows: %JOB_NAME%'
+    }
+}
 
         stage('Build') {
             steps {
