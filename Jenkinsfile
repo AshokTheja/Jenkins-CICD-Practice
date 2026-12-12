@@ -29,6 +29,14 @@ pipeline {
                 echo 'Java application packaged successfully'
             }
         }
+
+	stage('Archive') {
+            steps {
+                archiveArtifacts artifacts: 'target/*.jar',
+                                 fingerprint: true
+            }
+        }
+
     }
 
     post {
