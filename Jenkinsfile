@@ -14,19 +14,21 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Building Java application using Maven'
-                bat 'mvn clean package'
+                bat 'mvn clean compile'
             }
         }
 
         stage('Test') {
             steps {
                 echo 'Test stage completed'
+		bat 'mvn test'
             }
         }
 
         stage('Package') {
             steps {
                 echo 'Java application packaged successfully'
+		bat 'mvn package'
             }
         }
 
@@ -50,6 +52,7 @@ pipeline {
 
         always {
             echo 'Pipeline execution finished.'
+		junit 'target/surefire-reports/*.xml'
         }
     }
 }
