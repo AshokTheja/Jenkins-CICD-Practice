@@ -53,12 +53,20 @@ stage('Build Information') {
 
     post {
         success {
-            echo 'PIPELINE COMPLETED SUCCESSFULLY!'
-        }
+        echo 'SUCCESS: All pipeline stages completed.'
+    }
 
-        failure {
-            echo 'PIPELINE FAILED!'
-        }
+    failure {
+        echo 'FAILURE: Please investigate the error.'
+    }
+
+    unstable {
+        echo 'UNSTABLE: Check the test results.'
+    }
+
+    aborted {
+        echo 'ABORTED: Pipeline was stopped.'
+    }
 
         always {
             echo 'Pipeline execution finished.'
